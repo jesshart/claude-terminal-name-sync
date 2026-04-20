@@ -1,0 +1,57 @@
+{
+  "name": "claude-terminal-name-sync",
+  "displayName": "Claude Terminal Name Sync",
+  "description": "Renames VS Code terminal tabs to match the name of the Claude Code session running inside.",
+  "version": "0.1.0",
+  "publisher": "jesshart",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jesshart/claude-terminal-name-sync"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "claude",
+    "claude code",
+    "terminal",
+    "tab",
+    "rename"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "claudeTerminalNameSync.syncNow",
+        "title": "Claude Terminal Name Sync: Sync Now"
+      }
+    ],
+    "configuration": {
+      "title": "Claude Terminal Name Sync",
+      "properties": {
+        "claudeTerminalNameSync.fallbackToCwd": {
+          "type": "boolean",
+          "default": false,
+          "description": "If a session has no name, use basename(cwd) instead. Default off — leaves VS Code's auto-generated tab name alone until you run /rename."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p .",
+    "watch": "tsc -w -p ."
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0"
+  }
+}
